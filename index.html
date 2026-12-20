@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lliki — your agents forget. your repo doesn't.</title>
+  <meta name="description" content="lliki is local continuity infrastructure for LLM-assisted software development: a small repository wiki plus deterministic CLI commands that keep humans and coding agents oriented.">
+  <meta name="theme-color" content="#0c0613">
+  <meta property="og:title" content="lliki — local continuity for coding agents">
+  <meta property="og:description" content="Recover after context loss, load only the context you need, and keep engineering memory in your repo. No LLM calls, no API keys.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="lliki home"><span class="blink">▌</span>lliki</a>
+    <nav class="nav__links">
+      <a href="#problem">problem</a>
+      <a href="#demo">demo</a>
+      <a href="#wiki">wiki</a>
+      <a href="#install">install</a>
+      <a class="nav__gh" href="https://github.com/brunofbloq/lliki" target="_blank" rel="noopener">github <span id="stars"></span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero" id="hero">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="kicker"><span class="dot"></span> v1.0.0 · stable · MIT</p>
+        <pre class="logo" id="logo" aria-label="lliki">
+ __         __         __     __  __     __
+/\ \       /\ \       /\ \   /\ \/ /    /\ \
+\ \ \____  \ \ \____  \ \ \  \ \  _"-.  \ \ \
+ \ \_____\  \ \_____\  \ \_\  \ \_\ \_\  \ \_\
+  \/_____/   \/_____/   \/_/   \/_/\/_/   \/_/</pre>
+        <h1 class="hero__title"><span data-scramble>your agents forget.</span><br><span class="accent" data-scramble>your repo doesn't.</span></h1>
+        <p class="hero__sub">Human-readable planning and accumulated knowledge, living in your repository. On long projects, coding agents keep their past context and pick up the work in small, atomic steps instead of rediscovering everything.</p>
+
+        <div class="install" id="install-hero">
+          <span class="install__prompt">$</span>
+          <code>pipx install lliki</code>
+          <button class="copy" data-copy="pipx install lliki" aria-label="Copy install command">copy</button>
+        </div>
+
+        <ul class="hero__tags">
+          <li>human-readable</li><li>living docs in your repo</li><li>no LLM calls · no API keys</li><li>obsidian-ready</li>
+        </ul>
+      </div>
+      <a class="hero__scroll" href="#problem" aria-label="Scroll down">▼ scroll</a>
+    </section>
+
+    <!-- ───────────── 01 PROBLEM ───────────── -->
+    <section class="section" id="problem">
+      <header class="section__head">
+        <span class="section__num">01 //</span>
+        <h2 data-scramble>context loss is the bug</h2>
+      </header>
+
+      <div class="split">
+        <div class="copytext">
+          <p>Compaction, session resets, switching agents: every time, the model starts cold. It re-reads the whole repo, re-runs the same debugging, re-learns the same lessons.</p>
+          <p>lliki keeps <em>human-readable</em> planning and accumulated knowledge next to your code, and teaches the agent where to look first.</p>
+          <ul class="list">
+            <li>recover after compaction, resets or agent switches</li>
+            <li>keep work atomic: one task, one handover, one focused context</li>
+            <li>minimize whole-repo and whole-wiki loading</li>
+            <li>stop repeated debugging and rediscovery</li>
+            <li>keep durable decisions and lessons</li>
+            <li>consistent agent behavior as code evolves</li>
+          </ul>
+        </div>
+
+        <figure class="panel" id="recover" tabindex="0">
+          <div class="panel__bar"><span>agent://memory</span><span class="panel__hint">hover to recover</span></div>
+          <pre class="panel__screen recover"></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────────── 02 DEMO ───────────── -->
+    <section class="section" id="demo">
+      <header class="section__head">
+        <span class="section__num">02 //</span>
+        <h2 data-scramble>sixty seconds in the terminal</h2>
+      </header>
+
+      <figure class="panel panel--term" id="term" tabindex="0">
+        <div class="panel__bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>~/your-repo — zsh</span>
+          <span class="panel__hint">hover to run</span>
+        </div>
+        <pre class="panel__screen term"></pre>
+        <figcaption>illustrative session · every command shown is token-free</figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────── 03 WIKI ───────────── -->
+    <section class="section" id="wiki">
+      <header class="section__head">
+        <span class="section__num">03 //</span>
+        <h2 data-scramble>a wiki your agent can walk</h2>
+      </header>
+
+      <div class="grid2">
+        <figure class="panel" id="tree" tabindex="0">
+          <div class="panel__bar"><span>lliki init</span><span class="panel__hint">hover to expand</span></div>
+          <pre class="panel__screen tree"></pre>
+          <figcaption>plain markdown · open <code>wiki/</code> as an Obsidian vault</figcaption>
+        </figure>
+
+        <figure class="panel" id="graph" tabindex="0">
+          <div class="panel__bar"><span>lliki-graph</span><span class="panel__hint">hover &amp; move</span></div>
+          <pre class="panel__screen graph"></pre>
+          <figcaption>companion TUI graph viewer · 2D / text-mode 3D</figcaption>
+        </figure>
+      </div>
+
+      <div class="flows">
+        <div class="flow" tabindex="0">
+          <span class="flow__label">start / switch</span>
+          <span class="flow__path"><b>wiki-index</b><i></i><b>folder index</b><i></i><b>focused sources</b></span>
+        </div>
+        <div class="flow" tabindex="0">
+          <span class="flow__label">resume</span>
+          <span class="flow__path"><b>scratchpad</b><i></i><b>task file</b><i></i><b>git verify</b><i></i><b>sources</b></span>
+        </div>
+        <div class="flow" tabindex="0">
+          <span class="flow__label">complete</span>
+          <span class="flow__path"><b>task result</b><i></i><b>decisions · lessons</b><i></i><b>index refresh</b><i></i><b>reset</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 04 COMMANDS ───────────── -->
+    <section class="section" id="commands">
+      <header class="section__head">
+        <span class="section__num">04 //</span>
+        <h2 data-scramble>token-free by design</h2>
+      </header>
+      <p class="lede">lliki does file mechanics. The human or the agent owns the engineering decisions.</p>
+
+      <div class="cmds">
+        <article class="cmd" tabindex="0"><code>lliki init</code><p data-desc="create or repair the wiki, AGENTS.md and agent adapters">create or repair the wiki, AGENTS.md and agent adapters</p></article>
+        <article class="cmd" tabindex="0"><code>lliki context --task</code><p data-desc="export a task plus its linked, ranked docs within a token budget">export a task plus its linked, ranked docs within a token budget</p></article>
+        <article class="cmd" tabindex="0"><code>lliki doctor</code><p data-desc="structural health checks: stale docs, broken links, leaks">structural health checks: stale docs, broken links, leaks</p></article>
+        <article class="cmd" tabindex="0"><code>lliki task new</code><p data-desc="capture work in one command, with a full lifecycle">capture work in one command, with a full lifecycle</p></article>
+        <article class="cmd" tabindex="0"><code>lliki search</code><p data-desc="deterministic lexical search across the wiki">deterministic lexical search across the wiki</p></article>
+        <article class="cmd" tabindex="0"><code>lliki sessions import</code><p data-desc="copy local agent sessions into private wiki/raw/">copy local agent sessions into private wiki/raw/</p></article>
+      </div>
+
+      <div class="works">
+        <span class="works__label">works with</span>
+        <ul>
+          <li>Claude Code</li><li>Gemini CLI</li><li>Hermes</li><li>AGENTS.md readers</li><li>Obsidian</li><li>CocoIndex</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── 05 STACK ───────────── -->
+    <section class="section" id="stack">
+      <header class="section__head">
+        <span class="section__num">05 //</span>
+        <h2 data-scramble>the stack: memory, vision, recall</h2>
+      </header>
+      <p class="lede">lliki is the memory. Obsidian is where you see and write it. CocoIndex finds it by meaning. Together: fewer tokens, faster resumes, docs that stay alive in the repo.</p>
+
+      <div class="stack">
+        <figure class="panel stack__item" id="st-lliki" tabindex="0">
+          <div class="panel__bar"><span>lliki · memory</span><span class="panel__hint">hover</span></div>
+          <pre class="panel__screen st"></pre>
+          <figcaption>human-readable planning + accumulated knowledge</figcaption>
+        </figure>
+        <figure class="panel stack__item" id="st-obsidian" tabindex="0">
+          <div class="panel__bar"><span>obsidian · vision</span><span class="panel__hint">hover</span></div>
+          <pre class="panel__screen st"></pre>
+          <figcaption>open <code>wiki/</code> as a vault: graph, backlinks, writing</figcaption>
+        </figure>
+        <figure class="panel stack__item" id="st-coco" tabindex="0">
+          <div class="panel__bar"><span>cocoindex · recall</span><span class="panel__hint">hover</span></div>
+          <pre class="panel__screen st"></pre>
+          <figcaption>optional semantic search via <code>ccc</code>: load only what matches</figcaption>
+        </figure>
+      </div>
+
+      <div class="outcomes">
+        <div class="outcome"><span class="outcome__sym">↓</span><b>token spend</b><p>agents load an index and one task, not the whole repo</p></div>
+        <div class="outcome"><span class="outcome__sym">»</span><b>faster resume</b><p>scratchpad → task → sources, straight back to work</p></div>
+        <div class="outcome"><span class="outcome__sym">∞</span><b>living docs</b><p>decisions and lessons reviewed in PRs, next to the code</p></div>
+      </div>
+    </section>
+
+    <!-- ───────────── INSTALL ───────────── -->
+    <section class="section section--end" id="install">
+      <pre class="endart" aria-hidden="true">
+┌──────────────────────────────────────────┐
+│  context: restored        memory: local  │
+└──────────────────────────────────────────┘</pre>
+      <h2 class="end__title" data-scramble>jack in.</h2>
+      <div class="install install--big">
+        <span class="install__prompt">$</span>
+        <code>pipx install lliki &amp;&amp; lliki init</code>
+        <button class="copy" data-copy="pipx install lliki && lliki init" aria-label="Copy install command">copy</button>
+      </div>
+      <p class="end__alt">or <code>python -m pip install lliki</code> · Bash, PowerShell, CMD, macOS</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="https://github.com/brunofbloq/lliki" target="_blank" rel="noopener">★ star on github</a>
+        <a class="btn" href="https://pypi.org/project/lliki/" target="_blank" rel="noopener">pypi ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>lliki · MIT · built for humans and coding agents</span>
+    <span class="footer__sig">// end of transmission<span class="blink">_</span></span>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
