@@ -9,6 +9,13 @@
   <meta property="og:title" content="lliki — local continuity for coding agents">
   <meta property="og:description" content="Recover after context loss, load only the context you need, and keep engineering memory in your repo. No LLM calls, no API keys.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brunofbloq.github.io/lliki-website/">
+  <meta property="og:image" content="https://brunofbloq.github.io/lliki-website/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="lliki: your agents forget. your repo doesn't. pipx install lliki">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +42,7 @@
     <section class="hero" id="hero">
       <canvas class="hero__field" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="kicker"><span class="dot"></span> v1.0.0 · stable · MIT</p>
+        <p class="kicker"><span class="dot"></span> <span id="version">v1.2.0</span> · stable · MIT</p>
         <pre class="logo" id="logo" aria-label="lliki">
  __         __         __     __  __     __
 /\ \       /\ \       /\ \   /\ \/ /    /\ \
@@ -58,10 +65,9 @@
       <a class="hero__scroll" href="#problem" aria-label="Scroll down">▼ scroll</a>
     </section>
 
-    <!-- ───────────── 01 PROBLEM ───────────── -->
+    <!-- ───────────── PROBLEM ───────────── -->
     <section class="section" id="problem">
       <header class="section__head">
-        <span class="section__num">01 //</span>
         <h2 data-scramble>context loss is the bug</h2>
       </header>
 
@@ -80,16 +86,15 @@
         </div>
 
         <figure class="panel" id="recover" tabindex="0">
-          <div class="panel__bar"><span>agent://memory</span><span class="panel__hint">hover to recover</span></div>
+          <div class="panel__bar"><span>agent://memory</span><span class="panel__hint" data-touch="scroll to recover">hover to recover</span></div>
           <pre class="panel__screen recover"></pre>
         </figure>
       </div>
     </section>
 
-    <!-- ───────────── 02 DEMO ───────────── -->
+    <!-- ───────────── DEMO ───────────── -->
     <section class="section" id="demo">
       <header class="section__head">
-        <span class="section__num">02 //</span>
         <h2 data-scramble>sixty seconds in the terminal</h2>
       </header>
 
@@ -97,33 +102,39 @@
         <div class="panel__bar">
           <span class="lights"><i></i><i></i><i></i></span>
           <span>~/your-repo — zsh</span>
-          <span class="panel__hint">hover to run</span>
+          <span class="panel__hint" data-touch="scroll to run">hover to run</span>
         </div>
         <pre class="panel__screen term"></pre>
         <figcaption>illustrative session · every command shown is token-free</figcaption>
       </figure>
     </section>
 
-    <!-- ───────────── 03 WIKI ───────────── -->
+    <!-- ───────────── WIKI ───────────── -->
     <section class="section" id="wiki">
       <header class="section__head">
-        <span class="section__num">03 //</span>
         <h2 data-scramble>a wiki your agent can walk</h2>
       </header>
 
       <div class="grid2">
         <figure class="panel" id="tree" tabindex="0">
-          <div class="panel__bar"><span>lliki init</span><span class="panel__hint">hover to expand</span></div>
+          <div class="panel__bar"><span>lliki init</span><span class="panel__hint" data-touch="scroll to expand">hover to expand</span></div>
           <pre class="panel__screen tree"></pre>
           <figcaption>plain markdown · open <code>wiki/</code> as an Obsidian vault</figcaption>
         </figure>
 
         <figure class="panel" id="graph" tabindex="0">
-          <div class="panel__bar"><span>lliki-graph</span><span class="panel__hint">hover &amp; move</span></div>
+          <div class="panel__bar"><span>lliki-graph</span><span class="panel__hint" data-touch="scroll to spin">hover &amp; move</span></div>
           <pre class="panel__screen graph"></pre>
           <figcaption>companion TUI graph viewer · 2D / text-mode 3D</figcaption>
         </figure>
       </div>
+    </section>
+
+    <!-- ───────────── AGENTS ───────────── -->
+    <section class="section" id="agents">
+      <header class="section__head">
+        <h2 data-scramble>how agents operate with lliki</h2>
+      </header>
 
       <div class="flows">
         <div class="flow" tabindex="0">
@@ -141,10 +152,9 @@
       </div>
     </section>
 
-    <!-- ───────────── 04 COMMANDS ───────────── -->
+    <!-- ───────────── COMMANDS ───────────── -->
     <section class="section" id="commands">
       <header class="section__head">
-        <span class="section__num">04 //</span>
         <h2 data-scramble>token-free by design</h2>
       </header>
       <p class="lede">lliki does file mechanics. The human or the agent owns the engineering decisions.</p>
@@ -157,36 +167,62 @@
         <article class="cmd" tabindex="0"><code>lliki search</code><p data-desc="deterministic lexical search across the wiki">deterministic lexical search across the wiki</p></article>
         <article class="cmd" tabindex="0"><code>lliki sessions import</code><p data-desc="copy local agent sessions into private wiki/raw/">copy local agent sessions into private wiki/raw/</p></article>
       </div>
+    </section>
+
+    <!-- ───────────── WORKS WITH ───────────── -->
+    <section class="section" id="works-with">
+      <header class="section__head">
+        <h2 data-scramble>works with</h2>
+      </header>
 
       <div class="works">
-        <span class="works__label">works with</span>
-        <ul>
-          <li>Claude Code</li><li>Gemini CLI</li><li>Hermes</li><li>AGENTS.md readers</li><li>Obsidian</li><li>CocoIndex</li>
-        </ul>
+        <h3>coding agents</h3>
+        <p>These agents consume the wiki. <code>AGENTS.md</code> is always created and managed. <a href="https://github.com/brunofbloq/lliki/blob/main/wiki/docs/INTEGRATIONS.md" target="_blank" rel="noopener">agent integrations ↗</a></p>
+        <div class="marquee">
+          <ul>
+            <li><img src="assets/logos/claude-code.svg" alt="" width="28" height="28"><span>Claude Code</span></li>
+            <li><img src="assets/logos/gemini-cli.svg" alt="" width="28" height="28"><span>Gemini CLI</span></li>
+            <li><img src="assets/logos/hermes.svg" alt="" width="28" height="28"><span>Hermes</span></li>
+            <li><img src="assets/logos/codex.svg" alt="" width="28" height="28"><span>Codex</span></li>
+            <li><img src="assets/logos/cursor.svg" alt="" width="28" height="28"><span>Cursor</span></li>
+            <li><img src="assets/logos/opencode.svg" alt="" width="28" height="28"><span>OpenCode</span></li>
+            <li><img src="assets/logos/pi.svg" alt="" width="28" height="28"><span>Pi</span></li>
+            <li><img src="assets/logos/junie.svg" alt="" width="28" height="28"><span>JetBrains Junie</span></li>
+            <li><img src="assets/logos/github-copilot.svg" alt="" width="28" height="28"><span>GitHub Copilot <small>(partial)</small></span></li>
+          </ul>
+        </div>
+
+        <h3>knowledge tools</h3>
+        <p>Optional, for humans. lliki never depends on them.</p>
+        <div class="marquee marquee--reverse">
+          <ul>
+            <li><a href="https://obsidian.md/" target="_blank" rel="noopener"><img src="assets/logos/obsidian.svg" alt="" width="28" height="28"><span>Obsidian</span></a></li>
+            <li><a href="https://cocoindex.io/" target="_blank" rel="noopener"><img src="assets/logos/cocoindex.svg" alt="" width="28" height="28"><span>CocoIndex</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- ───────────── 05 STACK ───────────── -->
+    <!-- ───────────── STACK ───────────── -->
     <section class="section" id="stack">
       <header class="section__head">
-        <span class="section__num">05 //</span>
         <h2 data-scramble>the stack: memory, vision, recall</h2>
       </header>
       <p class="lede">lliki is the memory. Obsidian is where you see and write it. CocoIndex finds it by meaning. Together: fewer tokens, faster resumes, docs that stay alive in the repo.</p>
 
       <div class="stack">
         <figure class="panel stack__item" id="st-lliki" tabindex="0">
-          <div class="panel__bar"><span>lliki · memory</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>lliki · memory</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>human-readable planning + accumulated knowledge</figcaption>
         </figure>
         <figure class="panel stack__item" id="st-obsidian" tabindex="0">
-          <div class="panel__bar"><span>obsidian · vision</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>obsidian · vision</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>open <code>wiki/</code> as a vault: graph, backlinks, writing</figcaption>
         </figure>
         <figure class="panel stack__item" id="st-coco" tabindex="0">
-          <div class="panel__bar"><span>cocoindex · recall</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>cocoindex · recall</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>optional semantic search via <code>ccc</code>: load only what matches</figcaption>
         </figure>
@@ -199,13 +235,63 @@
       </div>
     </section>
 
+    <!-- ───────────── TEST CASE ───────────── -->
+    <section class="section" id="test-case">
+      <header class="section__head">
+        <h2 data-scramble>test case: lliki web-viewer</h2>
+        <p class="bench__link"><a href="https://github.com/brunofbloq/lliki-benchmark" target="_blank" rel="noopener">brunofbloq/lliki-benchmark <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" role="img" aria-label="on GitHub"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></p>
+      </header>
+      <p class="lede">One small product, built twice by the same coding agents: a viewer that turns a folder of Markdown into one searchable, offline HTML page. Six stages, a different agent picking up the work at each one. The only planned difference: lliki.</p>
+
+      <h3 class="bench__title">scenario benchmark</h3>
+      <table class="bench__table">
+        <thead><tr><th scope="col">measure</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">search time in the finished viewer</th><td>85.0 ms</td><td>4.6 ms</td><td class="is-better">−94.6%</td></tr>
+          <tr><th scope="row">input tokens after an interrupted task</th><td>216,955</td><td>62,161</td><td class="is-better">−71.3%</td></tr>
+          <tr><th scope="row">time to first code edit after the interruption</th><td>64.4 s</td><td>36.3 s</td><td class="is-better">−43.6%</td></tr>
+          <tr><th scope="row">output read per probe session</th><td>108 KB</td><td>63 KB</td><td class="is-better">−41.7%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="bench__note">One build per side, so read it as a test case, not a statistic. What does keeping the wiki cost?</p>
+
+      <h3 class="bench__title">lliki token overhead for a live wiki?</h3>
+      <table class="bench__table">
+        <thead><tr><th scope="col">measure baseline</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">agent working time</th><td>51.3 min</td><td>51.2 min</td><td>−0.2%</td></tr>
+          <tr><th scope="row">output tokens</th><td>221,713</td><td>231,908</td><td>+4.6%</td></tr>
+          <tr><th scope="row">cached input tokens</th><td>26.11M</td><td>25.09M</td><td class="is-better">−3.9%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="bench__note">And if the build without lliki then writes its own wiki:</p>
+
+      <table class="bench__table">
+        <thead><tr><th scope="col">measure baseline + doc</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">agent working time</th><td>53.3 min</td><td>51.2 min</td><td class="is-better">−4%</td></tr>
+          <tr><th scope="row">output tokens</th><td>238,902</td><td>231,908</td><td class="is-better">−2.9%</td></tr>
+          <tr><th scope="row">cached input tokens</th><td>27.24M</td><td>25.09M</td><td class="is-better">−7.9%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ───────────── CHANGELOG ───────────── -->
+    <section class="section" id="changelog">
+      <header class="section__head">
+        <h2 data-scramble>changelog</h2>
+      </header>
+      <p class="lede">What changed in each release, read live from <a href="https://github.com/brunofbloq/lliki/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md ↗</a></p>
+
+      <p class="log__status" role="status"></p>
+      <ol class="log" id="log"></ol>
+      <button class="btn log__more" type="button" hidden></button>
+    </section>
+
     <!-- ───────────── INSTALL ───────────── -->
-    <section class="section section--end" id="install">
-      <pre class="endart" aria-hidden="true">
-┌──────────────────────────────────────────┐
-│  context: restored        memory: local  │
-└──────────────────────────────────────────┘</pre>
-      <h2 class="end__title" data-scramble>jack in.</h2>
+    <section class="section section--end" id="install" aria-label="Install">
       <div class="install install--big">
         <span class="install__prompt">$</span>
         <code>pipx install lliki &amp;&amp; lliki init</code>
