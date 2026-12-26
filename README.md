@@ -31,7 +31,7 @@ assets/og-image.png
 ## Logos
 
 Agent and Obsidian logos come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT, see `assets/logos/LICENSE-lobe-icons.txt`);
-the CocoIndex logo comes from the lliki repository, and the lliki-graph logo from its own repository, cropped and without the background square. The MeMo logo comes from the [MeMo](https://github.com/arunv3rma/MeMo) repository, cropped and resized. Trademarks belong to their owners.
+the CocoIndex logo comes from the lliki repository, and the lliki-graph logo from its own repository, cropped and without the background square. The [SimpleMem](https://github.com/aiming-lab/SimpleMem) and [MeMo](https://github.com/arunv3rma/MeMo) logos come from their repositories, cropped and resized. Trademarks belong to their owners.
 
 ## Run locally
 
