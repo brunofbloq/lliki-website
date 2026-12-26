@@ -46,3 +46,10 @@ Live at **https://brunofbloq.github.io/lliki-website/**.
 
 Pages serves the `main` branch from the repository root (Settings → Pages → *Deploy from a branch*).
 There is no build step: every push to `main` is published as is.
+
+Browsers keep files from Pages for 10 minutes. After editing `style.css` or `main.js`, run this and commit `index.html` with them,
+so visitors never get a new page with an old stylesheet or script. A check on every pull request fails if it was forgotten:
+
+```bash
+tools/version-assets.sh
+```
