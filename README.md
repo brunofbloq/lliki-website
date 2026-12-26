@@ -5,10 +5,10 @@ Cyberpunk / minimal / ASCII, with a palette sampled from the "Lori aesthetic" ne
 
 ```
 index.html
+assets/logos/
 assets/css/style.css
 assets/js/main.js
 assets/favicon.svg
-assets/logos/
 ```
 
 ## Interactive pieces
