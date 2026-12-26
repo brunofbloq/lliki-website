@@ -571,6 +571,28 @@
     });
   }
 
+  /* ── logo carousels: repeat the list so the loop has no gap ── */
+  function marquees() {
+    if (REDUCE) return;
+    const MAX = 1120, SPEED = 36; // .section max-width in px, px per second
+    $$(".marquee").forEach((box) => {
+      const list = $("ul", box), track = document.createElement("div");
+      track.className = "marquee__track";
+      box.classList.add("is-live");
+      track.append(list);
+      box.append(track);
+      const w = list.offsetWidth, copies = Math.ceil(MAX / w) + 2;
+      for (let i = 1; i < copies; i++) {
+        const c = list.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        $$("a", c).forEach((a) => { a.tabIndex = -1; });
+        track.append(c);
+      }
+      track.style.setProperty("--shift", -100 / copies + "%");
+      track.style.setProperty("--dur", w / SPEED + "s");
+    });
+  }
+
   /* ── headings decode when scrolled into view ───────────────── */
   function headings() {
     const io = new IntersectionObserver((ents) => {
@@ -619,6 +641,7 @@
   graphPanel();
   stackPanels();
   cmdCards();
+  marquees();
   headings();
   reveals();
   copyButtons();
