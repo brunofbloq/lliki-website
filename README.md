@@ -18,7 +18,8 @@ assets/og-image.png
 | --- | --- | --- |
 | Hero background | faint ASCII field with a scan wave | characters heat up cyan/magenta around the cursor |
 | ASCII logo | periodic RGB glitch | characters scramble under the cursor |
-| `agent://memory` | "context lost" noise | recovery run: scratchpad → task → git → sources |
+| `agent://memory` | "context lost" noise | loops the use-case demos of lliki's demo cheat sheet (2 → 3 → 4 → 5 → 6 → 1 → 7) and lights up the matching bullet |
+| Use-case bullets | play buttons | click or tap plays that use case in `agent://memory` |
 | Terminal | idle prompt | types a full `lliki` session |
 | `lliki init` tree | collapsed `wiki/` | expands line by line with a decode effect |
 | `lliki-graph` | slow rotating 3D ASCII graph | speeds up, follows the mouse, shows labels |

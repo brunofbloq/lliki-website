@@ -160,8 +160,23 @@ pre { margin: 0; font-family: var(--mono); }
 .copytext p { color: var(--mute); margin: 0 0 16px; }
 .copytext em { color: var(--cyan); font-style: normal; }
 .list { list-style: none; padding: 0; margin: 24px 0 0; }
-.list li { padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; }
-.list li::before { content: "[+] "; color: var(--mag); }
+.list li { border-top: 1px dashed var(--line); font-size: 14px; }
+.play {
+  display: flex; gap: 12px; width: 100%; padding: 8px 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer; transition: color .25s, text-shadow .25s;
+}
+.play::before { /* drawn, because phones can show the ▶ character as an emoji */
+  content: ""; flex: none; width: 10px; height: 12px; margin-top: .4em;
+  background: var(--mag); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: background .25s;
+}
+.play:hover, .play:focus-visible, .play[aria-current] { color: var(--cyan); }
+.play:hover::before, .play:focus-visible::before, .play[aria-current]::before { background: var(--cyan); }
+.play:focus-visible { outline: 1px solid var(--cyan); outline-offset: 2px; }
+.play[aria-current] { text-shadow: var(--glow-c); }
+.play[aria-current] span { animation: playing 1.1s ease-in-out infinite alternate; }
+.play[aria-current]::before { animation: playing-icon .55s ease-in-out infinite alternate; }
+@keyframes playing { to { transform: translateX(6px); text-shadow: 0 0 10px var(--cyan), 0 0 28px var(--cyan); } }
+@keyframes playing-icon { to { transform: scale(1.35); } }
 
 /* ───────── panels: the "images" ───────── */
 .panel {
@@ -234,7 +249,9 @@ pre { margin: 0; font-family: var(--mono); }
 .caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--cyan); box-shadow: var(--glow-c); animation: blink 1s steps(1) infinite; }
 
 /* recover */
-.recover { min-height: 330px; }
+.recover { height: 350px; } /* fixed, so the bullets beside it stay still while a demo types */
+.recover.is-session { white-space: pre-wrap; overflow-wrap: anywhere; }
+#recover { scroll-margin: 70px 0 24px; }
 
 /* graph */
 .graph { line-height: 1.12; font-size: clamp(9px, 1.05vw, 12.5px); padding: 14px 10px; display: grid; place-items: center; }

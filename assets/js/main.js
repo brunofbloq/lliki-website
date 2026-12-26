@@ -185,6 +185,35 @@
     }
   }
 
+  /* ── typed terminal session, shared by the two terminals ───── */
+  const PROMPT = `<span class="m">❯</span> `;
+  // steps: { c: command to type } or { o: output line, as HTML }. Resolves to false if live() turns false midway.
+  async function typeSession(scr, steps, live, keyMs = () => 22 + Math.random() * 45) {
+    let html = "";
+    const paint = (s) => { scr.innerHTML = s; };
+    for (const step of steps) {
+      if (step.c) {
+        if (html) await sleep(REDUCE ? 0 : 380);
+        let typed = "";
+        for (const ch of step.c) {
+          if (!live()) return false;
+          typed += ch;
+          paint(html + PROMPT + `<span class="w">${esc(typed)}</span><span class="caret"></span>`);
+          await sleep(REDUCE ? 0 : keyMs());
+        }
+        html += PROMPT + `<span class="w">${esc(step.c)}</span>\n`;
+        await sleep(REDUCE ? 0 : 180);
+      } else {
+        html += step.o + "\n";
+        paint(html + `<span class="caret"></span>`);
+        await sleep(REDUCE ? 0 : 70 + Math.random() * 90);
+      }
+      if (!live()) return false;
+    }
+    paint(html + PROMPT + `<span class="caret"></span>`);
+    return true;
+  }
+
   /* ── panel: context recovery ───────────────────────────────── */
   function recoverPanel() {
     const panel = $("#recover"), scr = $(".recover", panel);
@@ -219,41 +248,135 @@
       if (!REDUCE) noiseTimer = setInterval(() => { if (visible() && !panel.classList.contains("is-on")) scr.innerHTML = noise(); }, 110);
     }
 
-    const steps = [
-      ["wiki/tasks/scratchpad.md", "resume memory"],
-      ["TASK-042-token-refresh.md", "task file"],
-      ["git log · git diff", "verification"],
-      ["src/auth/session.py", "focused source"],
-    ];
-    async function recover() {
-      clearInterval(noiseTimer);
-      const id = ++run;
-      const head = `<span class="d"> ⚠ context lost · session compacted</span>\n\n<span class="m">&gt;</span> <span class="w">lliki: resume known work</span>\n\n`;
-      const done = [];
-      for (let i = 0; i < steps.length; i++) {
-        const [file, what] = steps[i];
-        for (let p = 0; p <= 10; p++) {
-          if (id !== run) return;
-          const bar = "█".repeat(p) + "<span class='d'>" + "░".repeat(10 - p) + "</span>";
-          const status = p < 10 ? `<span class="d">${String(p * 10).padStart(3)}%</span>` : `<span class="c">ok</span>`;
-          const line = ` <span class="${p < 10 ? "m" : "c"}">[${bar}]</span> <span class="w">${esc(file.padEnd(26))}</span>${status}`;
-          scr.innerHTML = head + done.join("\n") + (done.length ? "\n" : "") + line;
-          await sleep(REDUCE ? 0 : 28);
-        }
-        done.push(` <span class="c">[██████████]</span> <span class="w">${esc(file.padEnd(26))}</span><span class="c">ok</span> <span class="d">${what}</span>`);
-      }
-      if (id !== run) return;
-      const tail = `\n\n <span class="g">✓ context restored</span>\n   <span class="d">loaded</span> 4 files <span class="d">·</span> 0 whole-repo reads\n   <span class="d">next:</span> <span class="w">finish token refresh retry</span><span class="caret"></span>`;
-      scr.innerHTML = head + done.join("\n") + tail;
+    // One session per bullet, keyed by the use case numbers of lliki's demo cheat sheet
+    // (wiki/docs/lliki-demo-cheatsheet.md). Output is from lliki 1.2.0, shortened to fit.
+    const d = (t) => ({ o: `<span class="d">${t}</span>` });
+    const ok = (t) => ({ o: `<span class="c">${t}</span>` });
+    const out = (t) => ({ o: t });
+    const CASES = {
+      1: [
+        d("# recover after a reset or agent switch"),
+        { c: "lliki tasks resume TASK-042 && \\\n  lliki context --task TASK-042 --max-tokens 4000 --format markdown" },
+        out(`Changed TASK-042: standby -> <span class="c">active</span>.`),
+        ok("  scratchpad: saved recovery context restored"),
+        d("# Lliki context export"),
+        out(`- Task: <span class="w">TASK-042</span> - Token refresh retry`),
+        out(`- Budget: about <span class="c">772</span> of <span class="m">4000</span> estimated tokens`),
+        out("## [task] Token refresh retry"),
+        out("## [instructions] AGENTS.md"),
+        out("## [decision] DEC-001: Retry login once"),
+        out("## [lesson] LL-001: Login timeout needs retry"),
+      ],
+      2: [
+        d("# one task, one handover, one focused context"),
+        { c: "lliki tasks list --brief" },
+        out(`TASK-042  <span class="c">active</span>  Token refresh retry`),
+        out("1 task(s)"),
+        { c: 'lliki task -n "Demo: retry login"' },
+        out(`Created <span class="w">wiki/tasks/TASK-043-demo-retry-login.md</span>`),
+        { c: "lliki tasks list --brief" },
+        out(`TASK-042  <span class="c">active</span>   Token refresh retry`),
+        out(`TASK-043  <span class="m">planned</span>  Demo: retry login`),
+        out("2 task(s)"),
+      ],
+      3: [
+        d("# load one task, not the whole repo or wiki"),
+        { c: "lliki context --task TASK-042 --max-tokens 2500 --format markdown" },
+        d("# Lliki context export"),
+        out(`- Task: <span class="w">TASK-042</span> - Token refresh retry`),
+        out(`- Budget: about <span class="c">591</span> of <span class="m">2500</span> estimated tokens`),
+        out("- Items: 2; omitted: 0; truncated: no"),
+        out("## [task] Token refresh retry"),
+        out("## [instructions] AGENTS.md"),
+      ],
+      4: [
+        d("# search what is already known before debugging"),
+        { c: 'lliki search "login timeout" --limit 5' },
+        out(`<span class="w">wiki/notes/2026-12-26-debug-login-timeout-on-slow-networks.md</span>  <span class="m">[notes]</span>  score 53`),
+        ok("  Debug: login timeout on slow networks"),
+        out("1 result(s)"),
+      ],
+      5: [
+        d("# write it down once, keep it in the repo"),
+        { c: 'lliki decisions new --title "Retry login once" \\\n  --decision "Retry once" --task TASK-042' },
+        out(`Recorded <span class="c">DEC-001</span> in <span class="w">wiki/decisions.md</span>`),
+        { c: 'lliki lessons new --title "Login timeout needs retry" \\\n  --resolution "Retry once" --task TASK-042' },
+        out(`Recorded <span class="c">LL-001</span> in <span class="w">wiki/lessons_learned.md</span>`),
+      ],
+      6: [
+        d("# same rules for every agent, checked"),
+        { c: "lliki update" },
+        out(`Update result · errors: <span class="c">0</span> · warnings: <span class="c">0</span>`),
+        { c: "lliki index" },
+        out("unchanged: wiki/wiki-index.md, wiki/docs/docs-index.md, …"),
+        { c: "lliki doctor --strict --json" },
+        out(`{… <span class="c">"ok": true</span>, "issues": [], …}`),
+        { c: "lliki integration status" },
+        out(`generic: <span class="c">installed</span> (managed section present)`),
+        out(`codex: <span class="c">native</span> (reads AGENTS.md; no adapter)`),
+        out(`cursor: <span class="c">native</span> (reads AGENTS.md; no adapter)`),
+      ],
+      7: [
+        d("# raw session handover"),
+        { c: "lliki sessions import --agent claude --last" },
+        out(`Summary: <span class="c">1 copied</span>; 0 skipped.`),
+        out("Private: wiki/raw/sessions is excluded locally"),
+        { c: "lliki context --task TASK-042 \\\n  --session wiki/raw/sessions/claude/<session-file>.jsonl \\\n  -b <prompt-id-or-line> \\\n  --max-tokens 8000 --format markdown \\\n  > /tmp/TASK-042-handover.md" },
+        { c: "echo $?" },
+        ok("0"),
+      ],
+    };
+    const LOOP = [2, 3, 4, 5, 6, 1, 7]; // the cheat sheet's demo order; 7 has no bullet
+    const HOLD = REDUCE ? 6000 : 2800; // ms a finished demo stays before the next one
+    const LINGER = 6000; // extra ms before a clicked demo gives way to the noise
+    const buttons = $$(".play");
+    let hovered = false, clicked = false;
+
+    function mark(n) {
+      buttons.forEach((b) => (+b.dataset.case === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     }
+    function rest() {
+      run++;
+      clicked = false;
+      mark(0);
+      panel.classList.remove("is-on");
+      scr.classList.remove("is-session");
+      idle();
+    }
+    // plays case n, then loops while the panel is hovered (or, on touch, in view)
+    async function play(n) {
+      const id = ++run, live = () => id === run;
+      clearInterval(noiseTimer);
+      panel.classList.add("is-on");
+      scr.classList.add("is-session");
+      for (;;) {
+        mark(n);
+        if (!(await typeSession(scr, CASES[n], live, () => 12 + Math.random() * 24))) return;
+        await sleep(HOLD);
+        if (live() && !hovered) await sleep(LINGER);
+        if (!live()) return;
+        if (!hovered) return rest();
+        clicked = false;
+        n = LOOP[(LOOP.indexOf(n) + 1) % LOOP.length];
+      }
+    }
+
     idle();
-    activate(panel, recover, () => { run++; idle(); });
+    // a clicked demo always plays to its end; hovering meanwhile only makes the loop go on from it
+    activate(panel, () => { hovered = true; if (!clicked) play(LOOP[0]); }, () => {
+      hovered = false;
+      if (clicked) panel.classList.add("is-on"); else rest();
+    });
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      clicked = true;
+      play(+b.dataset.case);
+      panel.scrollIntoView({ block: "nearest" });
+    }));
   }
 
   /* ── panel: terminal demo ──────────────────────────────────── */
   function termPanel() {
     const panel = $("#term"), scr = $(".term", panel);
-    const P = `<span class="m">❯</span> `;
     const SCRIPT = [
       { c: "pipx install lliki" },
       { o: `  installed package <span class="w">lliki 1.2.0</span>` },
@@ -275,33 +398,13 @@
       { o: `  <span class="d">next: you or your agent fill in the project docs</span>` },
     ];
     let run = 0, finished = false;
-    const idleHTML = `<span class="d"># lliki — local continuity for coding agents</span>\n<span class="d"># ${HINT} to run the session</span>\n\n${P}<span class="caret"></span>`;
+    const idleHTML = `<span class="d"># lliki — local continuity for coding agents</span>\n<span class="d"># ${HINT} to run the session</span>\n\n${PROMPT}<span class="caret"></span>`;
     scr.innerHTML = idleHTML;
 
     async function play() {
       const id = ++run;
       finished = false;
-      let html = "";
-      for (const step of SCRIPT) {
-        if (step.c) {
-          if (html) await sleep(REDUCE ? 0 : 380);
-          let typed = "";
-          for (const ch of step.c) {
-            if (id !== run) return;
-            typed += ch;
-            scr.innerHTML = html + P + `<span class="w">${esc(typed)}</span><span class="caret"></span>`;
-            await sleep(REDUCE ? 0 : 22 + Math.random() * 45);
-          }
-          html += P + `<span class="w">${esc(step.c)}</span>\n`;
-          await sleep(REDUCE ? 0 : 180);
-        } else {
-          html += step.o + "\n";
-          scr.innerHTML = html + `<span class="caret"></span>`;
-          await sleep(REDUCE ? 0 : 70 + Math.random() * 90);
-        }
-        if (id !== run) return;
-      }
-      scr.innerHTML = html + P + `<span class="caret"></span>`;
+      if (!(await typeSession(scr, SCRIPT, () => id === run))) return;
       finished = true;
     }
     // keep playing even if the cursor leaves mid-run; replay on next hover once finished
