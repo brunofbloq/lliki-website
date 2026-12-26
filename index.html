@@ -27,7 +27,10 @@
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="nav__brand" href="#top" aria-label="lliki home"><span class="blink">▌</span>lliki</a>
+    <div class="nav__id">
+      <a class="nav__brand" href="#top" aria-label="lliki home"><span class="blink">▌</span>lliki</a>
+      <p class="nav__ver"><span class="dot"></span><span><span id="version">v1.2.0</span><span class="nav__more"> · stable · MIT</span></span></p>
+    </div>
     <nav class="nav__links">
       <a href="#problem">problem</a>
       <a href="#demo">demo</a>
@@ -42,7 +45,6 @@
     <section class="hero" id="hero">
       <canvas class="hero__field" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="kicker"><span class="dot"></span> <span id="version">v1.2.0</span> · stable · MIT</p>
         <pre class="logo" id="logo" aria-label="lliki">
  __         __         __     __  __     __
 /\ \       /\ \       /\ \   /\ \/ /    /\ \
@@ -204,12 +206,13 @@
         </div>
 
         <h3>lliki addons</h3>
-        <p>Optional companion, installed separately. See your wiki as a graph in the terminal, in 2D or 3D.</p>
-        <div class="logos">
-          <ul>
-            <li><a href="https://github.com/brunofbloq/lliki-graph" target="_blank" rel="noopener"><img src="assets/logos/lliki-graph.svg" alt="" width="46" height="28"><span>lliki-graph</span></a></li>
-          </ul>
-        </div>
+        <p>Optional companion, installed separately.</p>
+        <ul class="addons">
+          <li><a href="https://github.com/brunofbloq/lliki-graph" target="_blank" rel="noopener">
+            <img src="assets/logos/lliki-graph.svg" alt="" width="46" height="28">
+            <span class="addons__text"><b>lliki-graph</b> <span>See your wiki as a graph in the terminal, in 2D or 3D.</span></span>
+          </a></li>
+        </ul>
       </div>
     </section>
 

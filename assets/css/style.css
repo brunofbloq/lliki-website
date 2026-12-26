@@ -62,6 +62,13 @@ pre { margin: 0; font-family: var(--mono); }
 }
 .nav__brand { text-decoration: none; font-weight: 700; letter-spacing: .08em; color: var(--ink); }
 .nav__brand .blink { color: var(--mag); margin-right: 4px; }
+.nav__id { display: flex; align-items: center; gap: 14px; }
+.nav__ver {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 2px 10px; white-space: nowrap;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute);
+  border: 1px solid var(--line); background: rgba(12, 6, 19, .6);
+}
+@media (max-width: 700px) { .nav__more { display: none; } } /* only the version fits next to the links */
 .nav__links { display: flex; gap: clamp(10px, 2.4vw, 28px); font-size: 13px; }
 .nav__links a { text-decoration: none; color: var(--mute); transition: color .2s, text-shadow .2s; }
 .nav__links a:hover { color: var(--cyan); text-shadow: var(--glow-c); }
@@ -82,11 +89,6 @@ pre { margin: 0; font-family: var(--mono); }
 }
 .hero__inner { position: relative; z-index: 2; text-align: center; max-width: 900px; }
 
-.kicker {
-  display: flex; width: fit-content; align-items: center; gap: 10px; margin: 0 auto 28px;
-  font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute);
-  border: 1px solid var(--line); padding: 6px 14px; background: rgba(12, 6, 19, .6);
-}
 .dot { width: 7px; height: 7px; background: var(--cyan); box-shadow: var(--glow-c); animation: blink 1.6s steps(1) infinite; }
 
 .logo {
@@ -311,7 +313,7 @@ pre { margin: 0; font-family: var(--mono); }
 .logos li { flex: none; padding: 0 28px; font-size: 14px; white-space: nowrap; opacity: .5; transition: opacity .25s; }
 .logos li, .logos li a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .logos li:hover, .logos li:focus-within { opacity: 1; }
-.logos img { filter: brightness(0) invert(1); }
+.logos img, .addons img { filter: brightness(0) invert(1); }
 .logos img[src$="cocoindex.svg"], .logos img[src$=".png"] { filter: grayscale(1); } /* multi-tone: a flat fill would hide the drawing */
 .marquee.is-live { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee.is-live ul { flex: none; flex-wrap: nowrap; }
@@ -320,6 +322,16 @@ pre { margin: 0; font-family: var(--mono); }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee:has(:focus-visible) .marquee__track { animation: none; } /* brings the focused link back into view */
 @keyframes marquee { to { transform: translateX(var(--shift)); } }
+
+/* addons: one box each, logo + name + description */
+.addons { list-style: none; display: grid; gap: 14px; margin: 0; padding: 0; }
+.addons a { display: flex; align-items: center; gap: 12px; padding: 20px 28px; border: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+.addons img { flex: none; }
+.addons b { font-weight: 400; }
+.addons img, .addons b { opacity: .5; transition: opacity .25s; }
+.addons a:hover :is(img, b), .addons a:focus-visible :is(img, b) { opacity: 1; }
+.addons__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; }
+.addons__text span { color: var(--mute); font-size: 13px; }
 
 
 /* stack */
