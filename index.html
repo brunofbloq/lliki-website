@@ -199,13 +199,21 @@
       </div>
     </section>
 
+    <!-- ───────────── 06 CHANGELOG ───────────── -->
+    <section class="section" id="changelog">
+      <header class="section__head">
+        <span class="section__num">06 //</span>
+        <h2 data-scramble>changelog</h2>
+      </header>
+      <p class="lede">What changed in each release, read live from <a href="https://github.com/brunofbloq/lliki/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md ↗</a></p>
+
+      <p class="log__status" role="status"></p>
+      <ol class="log" id="log"></ol>
+      <button class="btn log__more" type="button" hidden></button>
+    </section>
+
     <!-- ───────────── INSTALL ───────────── -->
-    <section class="section section--end" id="install">
-      <pre class="endart" aria-hidden="true">
-┌──────────────────────────────────────────┐
-│  context: restored        memory: local  │
-└──────────────────────────────────────────┘</pre>
-      <h2 class="end__title" data-scramble>jack in.</h2>
+    <section class="section section--end" id="install" aria-label="Install">
       <div class="install install--big">
         <span class="install__prompt">$</span>
         <code>pipx install lliki &amp;&amp; lliki init</code>

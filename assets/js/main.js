@@ -589,9 +589,119 @@
 
   /* ── reveal on scroll ──────────────────────────────────────── */
   function reveals() {
-    const els = $$(".section__head, .copytext, .panel, .flows, .cmds, .works, .outcomes, .endart, .install--big, .ctas, .lede");
+    const els = $$(".section__head, .copytext, .panel, .flows, .cmds, .works, .outcomes, .install--big, .ctas, .lede");
     const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
     els.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  /* ── changelog: releases read from lliki's CHANGELOG.md ────── */
+  function changelog() {
+    const RAW = "https://raw.githubusercontent.com/brunofbloq/lliki/main/CHANGELOG.md";
+    const PAGE = "https://github.com/brunofbloq/lliki/blob/main/CHANGELOG.md";
+    const SHOWN = 3;
+    const list = $("#log"), status = $(".log__status"), more = $(".log__more");
+
+    // "## version - date", optional intro, optional "### group", "- item" with indented lines
+    function parse(md) {
+      const releases = [];
+      let rel, group, item;
+      for (const line of md.split(/\r?\n/)) {
+        let m;
+        if ((m = /^## \[?v?([^\]\s]+)\]?(?: - (\d{4}-\d{2}-\d{2}))?/.exec(line))) {
+          rel = { version: m[1], date: m[2], intro: "", groups: [] };
+          releases.push(rel);
+          group = item = null;
+        } else if (!rel) continue;
+        else if ((m = /^### (.+)/.exec(line))) {
+          group = { title: m[1], items: [] };
+          rel.groups.push(group);
+          item = null;
+        } else if ((m = /^- (.+)/.exec(line))) {
+          if (!group) rel.groups.push((group = { title: "", items: [] }));
+          item = group.items.push(m[1]);
+        } else if (line.trim()) {
+          if (item) group.items[item - 1] += " " + line.trim();
+          else if (!group) rel.intro += (rel.intro ? " " : "") + line.trim();
+        }
+      }
+      releases.forEach((r) => { r.groups = r.groups.flatMap((g) => (g.title ? [g] : byVerb(g.items))).filter((g) => g.items.length); });
+      return releases.filter((r) => r.groups.length || r.intro);
+    }
+
+    // releases without "###" groups: sort items by their opening verb
+    function byVerb(items) {
+      const g = { added: [], changed: [], fixed: [], removed: [] };
+      items.forEach((t) => {
+        const m = /^(add|fix|remove)(?:e?d)?\b/i.exec(t);
+        g[m ? { add: "added", fix: "fixed", remove: "removed" }[m[1].toLowerCase()] : "changed"].push(t);
+      });
+      return Object.entries(g).map(([title, items]) => ({ title, items }));
+    }
+
+    // [first sentence, rest]; ignores full stops inside `code`
+    function split(text) {
+      const masked = text.replace(/`[^`]*`/g, (c) => "`" + "x".repeat(c.length - 2) + "`");
+      const m = /(?<!\b(?:e\.g|i\.e|vs|etc))\. (?=[A-Z`[])/.exec(masked);
+      return m ? [text.slice(0, m.index + 1), text.slice(m.index + 2)] : [text, ""];
+    }
+
+    function inline(text) {
+      return text.split(/(`[^`]+`)/).map((part) => {
+        if (/^`[^`]+`$/.test(part)) return `<code>${esc(part.slice(1, -1))}</code>`;
+        return esc(part).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => {
+          let url;
+          try { url = new URL(href.replace(/&amp;/g, "&"), PAGE); } catch { return label; }
+          return url.protocol === "https:" ? `<a href="${esc(url.href).replace(/"/g, "%22")}" target="_blank" rel="noopener">${label}</a>` : label;
+        });
+      }).join("");
+    }
+
+    const itemHTML = (text) => {
+      const [head, rest] = split(text);
+      return `<li>${rest ? `<details><summary>${inline(head)}</summary><p>${inline(rest)}</p></details>` : inline(head)}</li>`;
+    };
+
+    function entryHTML(r, i) {
+      const date = r.date ? new Date(r.date + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "";
+      const n = r.groups.reduce((sum, g) => sum + g.items.length, 0);
+      return `<li class="log__entry"${i >= SHOWN ? " hidden" : ""}>
+        <div class="log__meta">${date ? `<time class="log__date" datetime="${r.date}">${date}</time>` : ""}<span class="log__ver">${esc(r.version)}</span></div>
+        <div class="log__body">
+          <h3 tabindex="-1">lliki ${esc(r.version)}</h3>
+          ${r.intro ? `<p>${inline(r.intro)}</p>` : ""}
+          <ul class="log__tags">${i ? "" : `<li class="is-latest">latest</li>`}<li>${n} ${n === 1 ? "change" : "changes"}</li></ul>
+          ${r.groups.map((g, k) => `<details class="log__group"${!i && !k ? " open" : ""}><summary>${inline(g.title)}<span class="log__count">${g.items.length}</span></summary><ul class="log__items">${g.items.map(itemHTML).join("")}</ul></details>`).join("")}
+        </div>
+      </li>`;
+    }
+
+    const markLast = () => {
+      const shown = $$(".log__entry:not([hidden])", list);
+      shown.forEach((el, i) => el.classList.toggle("is-last", i === shown.length - 1));
+    };
+
+    status.textContent = "loading releases…";
+    fetch(RAW)
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((md) => {
+        const releases = parse(md);
+        if (!releases.length) throw new Error("no releases found");
+        list.innerHTML = releases.map(entryHTML).join("");
+        status.textContent = "";
+        markLast();
+        const older = releases.length - SHOWN;
+        if (older <= 0) return;
+        more.textContent = `[+] show ${older} older ${older === 1 ? "release" : "releases"}`;
+        more.hidden = false;
+        more.addEventListener("click", () => {
+          const hidden = $$(".log__entry[hidden]", list);
+          hidden.forEach((el) => { el.hidden = false; });
+          more.hidden = true;
+          markLast();
+          $("h3", hidden[0]).focus({ preventScroll: true });
+        });
+      })
+      .catch(() => { status.textContent = "couldn't load the releases here. The full changelog is on GitHub, linked above."; });
   }
 
   /* ── copy buttons ──────────────────────────────────────────── */
@@ -620,6 +730,7 @@
   stackPanels();
   cmdCards();
   headings();
+  changelog();
   reveals();
   copyButtons();
   stars();
