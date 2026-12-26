@@ -627,7 +627,7 @@
   function changelog() {
     const RAW = "https://raw.githubusercontent.com/brunofbloq/lliki/main/CHANGELOG.md";
     const PAGE = "https://github.com/brunofbloq/lliki/blob/main/CHANGELOG.md";
-    const SHOWN = 3;
+    const SHOWN = 2;
     const list = $("#log"), status = $(".log__status"), more = $(".log__more");
 
     // "## version - date", optional intro, optional "### group", "- item" with indented lines

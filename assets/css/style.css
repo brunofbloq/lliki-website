@@ -288,14 +288,14 @@ pre { margin: 0; font-family: var(--mono); }
 .works p code { color: var(--cyan); }
 .works p a:hover { color: var(--cyan); }
 
-/* logo carousel: a plain wrapped list until main.js adds .is-live */
-.marquee { border: 1px solid var(--line); padding: 20px 0; overflow: hidden; }
-.marquee ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px 0; margin: 0; padding: 0; }
-.marquee li { flex: none; padding: 0 28px; font-size: 14px; white-space: nowrap; opacity: .5; transition: opacity .25s; }
-.marquee li, .marquee li a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.marquee li:hover, .marquee li:focus-within { opacity: 1; }
-.marquee img { filter: brightness(0) invert(1); }
-.marquee img[src$="cocoindex.svg"] { filter: grayscale(1); } /* multi-tone: a flat fill would hide the drawing */
+/* logo rows; .marquee ones scroll once main.js adds .is-live */
+.logos { border: 1px solid var(--line); padding: 20px 0; overflow: hidden; }
+.logos ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px 0; margin: 0; padding: 0; }
+.logos li { flex: none; padding: 0 28px; font-size: 14px; white-space: nowrap; opacity: .5; transition: opacity .25s; }
+.logos li, .logos li a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logos li:hover, .logos li:focus-within { opacity: 1; }
+.logos img { filter: brightness(0) invert(1); }
+.logos img[src$="cocoindex.svg"] { filter: grayscale(1); } /* multi-tone: a flat fill would hide the drawing */
 .marquee.is-live { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee.is-live ul { flex: none; flex-wrap: nowrap; }
 .marquee__track { display: flex; width: max-content; animation: marquee var(--dur) linear infinite; }
