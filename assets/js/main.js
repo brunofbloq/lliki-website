@@ -253,19 +253,23 @@
     const P = `<span class="m">❯</span> `;
     const SCRIPT = [
       { c: "pipx install lliki" },
-      { o: `  installed package <span class="w">lliki 1.0.0</span>` },
+      { o: `  installed package <span class="w">lliki 1.2.0</span>` },
       { c: "lliki init --default --yes" },
-      { o: `  <span class="d">setup summary ·</span> mode <span class="c">default</span> <span class="d">·</span> wiki <span class="c">wiki/</span>` },
+      { o: `  <span class="d">setup result ·</span> created <span class="c">wiki/</span>` },
       { o: `  <span class="c">+</span> AGENTS.md` },
       { o: `  <span class="c">+</span> wiki/wiki-index.md   <span class="c">+</span> wiki/wiki-rules.md` },
       { o: `  <span class="c">+</span> wiki/tasks/tasks-index.md   <span class="c">+</span> wiki/decisions.md` },
       { o: `  <span class="g">✓</span> wiki ready <span class="d">· LLM init prompt printed with token estimate</span>` },
       { c: 'lliki task new "Implement API"' },
-      { o: `  <span class="g">✓</span> task created <span class="d">→ wiki/tasks/</span>` },
-      { c: "lliki context --task TASK-042 --max-tokens 4000" },
-      { o: `  <span class="d">task ·</span> linked docs <span class="d">·</span> ranked context <span class="m">≤ 4000 tokens</span>` },
+      { o: `  <span class="g">✓</span> task created <span class="d">→ wiki/tasks/TASK-001-implement-api.md</span>` },
+      { c: "lliki context --task TASK-001 --max-tokens 4000" },
+      { o: `  <span class="d">task +</span> AGENTS.md <span class="d">·</span> about 590 of <span class="m">4000 estimated tokens</span>` },
       { c: "lliki doctor --strict" },
-      { o: `  <span class="g">✓</span> structure ok <span class="d">·</span> 0 broken links <span class="d">·</span> <span class="m">0 LLM calls</span>` },
+      { o: `  Errors: <span class="c">0</span>  Warnings: <span class="m">3</span> <span class="d">· exit code 2 until resolved</span>` },
+      { o: `  <span class="m">!</span> needs-context: wiki/docs/project-overview.md` },
+      { o: `  <span class="m">!</span> needs-context: wiki/docs/development-workflow.md` },
+      { o: `  <span class="m">!</span> needs-context: wiki/docs/repository-rules.md` },
+      { o: `  <span class="d">next: you or your agent fill in the project docs</span>` },
     ];
     let run = 0, finished = false;
     const idleHTML = `<span class="d"># lliki — local continuity for coding agents</span>\n<span class="d"># hover to run the session</span>\n\n${P}<span class="caret"></span>`;
