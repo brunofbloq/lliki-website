@@ -295,7 +295,7 @@ pre { margin: 0; font-family: var(--mono); }
 .logos li, .logos li a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .logos li:hover, .logos li:focus-within { opacity: 1; }
 .logos img { filter: brightness(0) invert(1); }
-.logos img[src$="cocoindex.svg"] { filter: grayscale(1); } /* multi-tone: a flat fill would hide the drawing */
+.logos img[src$="cocoindex.svg"], .logos img[src$="memo.png"] { filter: grayscale(1); } /* multi-tone: a flat fill would hide the drawing */
 .marquee.is-live { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee.is-live ul { flex: none; flex-wrap: nowrap; }
 .marquee__track { display: flex; width: max-content; animation: marquee var(--dur) linear infinite; }
