@@ -35,6 +35,9 @@
   }
 
   /* ── hover / touch activation for the "images" ─────────────── */
+  const HINT = TOUCH ? "scroll" : "hover";
+  if (TOUCH) $$("[data-touch]").forEach((el) => { el.textContent = el.dataset.touch; });
+
   function activate(panel, on, off) {
     let active = false;
     const enter = () => { if (active) return; active = true; panel.classList.add("is-on"); on(); };
@@ -268,7 +271,7 @@
       { o: `  <span class="g">✓</span> structure ok <span class="d">·</span> 0 broken links <span class="d">·</span> <span class="m">0 LLM calls</span>` },
     ];
     let run = 0, finished = false;
-    const idleHTML = `<span class="d"># lliki — local continuity for coding agents</span>\n<span class="d"># hover to run the session</span>\n\n${P}<span class="caret"></span>`;
+    const idleHTML = `<span class="d"># lliki — local continuity for coding agents</span>\n<span class="d"># ${HINT} to run the session</span>\n\n${P}<span class="caret"></span>`;
     scr.innerHTML = idleHTML;
 
     async function play() {
@@ -323,7 +326,7 @@
       `<span class="d">|   \`--</span> repository-rules.md`,
       `<span class="d">\`--</span> <span class="b">raw/</span>                 <span class="d">(private)</span>`,
     ];
-    const idleHTML = L[0] + "\n\n" + L[2] + "\n" + `<span class="c">wiki/</span>  <span class="d">▸ [13 entries collapsed]</span>\n\n<span class="d">  hover to expand</span>`;
+    const idleHTML = L[0] + "\n\n" + L[2] + "\n" + `<span class="c">wiki/</span>  <span class="d">▸ [13 entries collapsed]</span>\n\n<span class="d">  ${HINT} to expand</span>`;
     let run = 0;
     scr.innerHTML = idleHTML;
 
