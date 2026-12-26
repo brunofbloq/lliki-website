@@ -80,7 +80,7 @@
         </div>
 
         <figure class="panel" id="recover" tabindex="0">
-          <div class="panel__bar"><span>agent://memory</span><span class="panel__hint">hover to recover</span></div>
+          <div class="panel__bar"><span>agent://memory</span><span class="panel__hint" data-touch="scroll to recover">hover to recover</span></div>
           <pre class="panel__screen recover"></pre>
         </figure>
       </div>
@@ -97,7 +97,7 @@
         <div class="panel__bar">
           <span class="lights"><i></i><i></i><i></i></span>
           <span>~/your-repo — zsh</span>
-          <span class="panel__hint">hover to run</span>
+          <span class="panel__hint" data-touch="scroll to run">hover to run</span>
         </div>
         <pre class="panel__screen term"></pre>
         <figcaption>illustrative session · every command shown is token-free</figcaption>
@@ -113,13 +113,13 @@
 
       <div class="grid2">
         <figure class="panel" id="tree" tabindex="0">
-          <div class="panel__bar"><span>lliki init</span><span class="panel__hint">hover to expand</span></div>
+          <div class="panel__bar"><span>lliki init</span><span class="panel__hint" data-touch="scroll to expand">hover to expand</span></div>
           <pre class="panel__screen tree"></pre>
           <figcaption>plain markdown · open <code>wiki/</code> as an Obsidian vault</figcaption>
         </figure>
 
         <figure class="panel" id="graph" tabindex="0">
-          <div class="panel__bar"><span>lliki-graph</span><span class="panel__hint">hover &amp; move</span></div>
+          <div class="panel__bar"><span>lliki-graph</span><span class="panel__hint" data-touch="scroll to spin">hover &amp; move</span></div>
           <pre class="panel__screen graph"></pre>
           <figcaption>companion TUI graph viewer · 2D / text-mode 3D</figcaption>
         </figure>
@@ -176,17 +176,17 @@
 
       <div class="stack">
         <figure class="panel stack__item" id="st-lliki" tabindex="0">
-          <div class="panel__bar"><span>lliki · memory</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>lliki · memory</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>human-readable planning + accumulated knowledge</figcaption>
         </figure>
         <figure class="panel stack__item" id="st-obsidian" tabindex="0">
-          <div class="panel__bar"><span>obsidian · vision</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>obsidian · vision</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>open <code>wiki/</code> as a vault: graph, backlinks, writing</figcaption>
         </figure>
         <figure class="panel stack__item" id="st-coco" tabindex="0">
-          <div class="panel__bar"><span>cocoindex · recall</span><span class="panel__hint">hover</span></div>
+          <div class="panel__bar"><span>cocoindex · recall</span><span class="panel__hint" data-touch="scroll">hover</span></div>
           <pre class="panel__screen st"></pre>
           <figcaption>optional semantic search via <code>ccc</code>: load only what matches</figcaption>
         </figure>
