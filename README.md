@@ -5,6 +5,7 @@ Cyberpunk / minimal / ASCII, with a palette sampled from the "Lori aesthetic" ne
 
 ```
 index.html
+assets/logos/
 assets/css/style.css
 assets/js/main.js
 assets/favicon.svg
@@ -22,8 +23,14 @@ assets/og-image.png
 | `lliki init` tree | collapsed `wiki/` | expands line by line with a decode effect |
 | `lliki-graph` | slow rotating 3D ASCII graph | speeds up, follows the mouse, shows labels |
 | Flows / command cards | dim | animated data arrows / description decode |
+| "Works with" logos | two rows scroll in opposite directions | the row pauses, the logo lights up |
 
 `prefers-reduced-motion` turns animations off.
+
+## Logos
+
+Agent and Obsidian logos come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT, see `assets/logos/LICENSE-lobe-icons.txt`);
+the CocoIndex logo comes from the lliki repository. Trademarks belong to their owners.
 
 ## Run locally
 
