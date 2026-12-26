@@ -282,9 +282,8 @@ pre { margin: 0; font-family: var(--mono); }
 .cmd:hover code, .cmd:focus-visible code { color: var(--cyan); text-shadow: var(--glow-c); }
 
 /* works with */
-.works { margin-top: 64px; }
-.works h3 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); }
-.works h4 { margin: 28px 0 4px; color: var(--mag); font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.works h3 { margin: 28px 0 4px; color: var(--mag); font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.works h3:first-child { margin-top: 0; }
 .works p { margin: 0 0 14px; color: var(--mute); font-size: 13px; }
 .works p code { color: var(--cyan); }
 .works p a:hover { color: var(--cyan); }
