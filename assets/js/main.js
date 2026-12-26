@@ -615,6 +615,17 @@
       .catch(() => {});
   }
 
+  /* ── latest stable release (keeps the version in the HTML on failure) ── */
+  function version() {
+    fetch("https://api.github.com/repos/brunofbloq/lliki/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const m = d && /^v?(\d+\.\d+\.\d+)$/.exec(d.tag_name);
+        if (m) $("#version").textContent = "v" + m[1];
+      })
+      .catch(() => {});
+  }
+
   heroField();
   heroLogo();
   recoverPanel();
@@ -627,4 +638,5 @@
   reveals();
   copyButtons();
   stars();
+  version();
 })();
