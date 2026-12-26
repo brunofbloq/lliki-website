@@ -22,6 +22,7 @@ assets/og-image.png
 | Terminal | idle prompt | types a full `lliki` session |
 | `lliki init` tree | collapsed `wiki/` | expands line by line with a decode effect |
 | `lliki-graph` | slow rotating 3D ASCII graph | speeds up, follows the mouse, shows labels |
+| Changelog | latest release open, older ones collapsed | click to expand; read live from lliki's `CHANGELOG.md` |
 | Flows / command cards | dim | animated data arrows / description decode |
 | "Works with" logos | two rows scroll in opposite directions | the row pauses, the logo lights up |
 
