@@ -199,6 +199,49 @@
       </div>
     </section>
 
+    <!-- ───────────── TEST CASE ───────────── -->
+    <section class="section" id="test-case">
+      <header class="section__head">
+        <h2 data-scramble>test case: lliki web-viewer</h2>
+        <a class="bench__link" href="https://github.com/brunofbloq/lliki-benchmark" target="_blank" rel="noopener">benchmark <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" role="img" aria-label="on GitHub"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </header>
+      <p class="lede">One small product, built twice by the same coding agents: a viewer that turns a folder of Markdown into one searchable, offline HTML page. Six stages, a different agent picking up the work at each one. The only planned difference: lliki.</p>
+
+      <h3 class="bench__title">scenario benchmark</h3>
+      <table class="bench__table">
+        <thead><tr><th scope="col">measure</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">search time in the finished viewer</th><td>85.0 ms</td><td>4.6 ms</td><td class="is-better">−94.6%</td></tr>
+          <tr><th scope="row">input tokens after an interrupted task</th><td>216,955</td><td>62,161</td><td class="is-better">−71.3%</td></tr>
+          <tr><th scope="row">time to first code edit after the interruption</th><td>64.4 s</td><td>36.3 s</td><td class="is-better">−43.6%</td></tr>
+          <tr><th scope="row">output read per probe session</th><td>108 KB</td><td>63 KB</td><td class="is-better">−41.7%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="bench__note">One build per side, so read it as a test case, not a statistic. What does keeping the wiki cost?</p>
+
+      <h3 class="bench__title">lliki token overhead for a live wiki?</h3>
+      <table class="bench__table">
+        <thead><tr><th scope="col">six stages</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">agent working time</th><td>51.3 min</td><td>51.2 min</td><td>−0.2%</td></tr>
+          <tr><th scope="row">output tokens</th><td>221,713</td><td>231,908</td><td>+4.6%</td></tr>
+          <tr><th scope="row">cached input tokens</th><td>26.11M</td><td>25.09M</td><td class="is-better">−3.9%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="bench__note">And if the build without lliki then writes its own wiki:</p>
+
+      <table class="bench__table">
+        <thead><tr><th scope="col">six stages + wiki</th><th scope="col">no lliki</th><th scope="col">lliki</th><th scope="col">change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">agent working time</th><td>53.3 min</td><td>51.2 min</td><td class="is-better">−4%</td></tr>
+          <tr><th scope="row">output tokens</th><td>238,902</td><td>231,908</td><td class="is-better">−2.9%</td></tr>
+          <tr><th scope="row">cached input tokens</th><td>27.24M</td><td>25.09M</td><td class="is-better">−7.9%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <!-- ───────────── INSTALL ───────────── -->
     <section class="section section--end" id="install">
       <pre class="endart" aria-hidden="true">
