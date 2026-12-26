@@ -8,6 +8,7 @@ index.html
 assets/css/style.css
 assets/js/main.js
 assets/favicon.svg
+assets/og-image.png
 ```
 
 ## Interactive pieces
